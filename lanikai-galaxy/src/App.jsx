@@ -15,6 +15,7 @@ import PterodactylFlock from './components/creatures/PterodactylFlock';
 import BigDinos from './components/creatures/BigDinos';
 import DolphinPod from './components/creatures/DolphinPod';
 import Player from './components/Player';
+import Companion from './components/Companion';
 import FollowCamera from './components/FollowCamera';
 import AudioController from './components/AudioController';
 import IntroScreen from './components/ui/IntroScreen';
@@ -59,6 +60,8 @@ export default function App() {
           <BigDinos />
           <DolphinPod />
           <Player inputRef={inputRef} />
+          {/* after Player so her walker has stepped before he reads her state */}
+          <Companion />
           {started && <AudioController />}
         </Suspense>
 

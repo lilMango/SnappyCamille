@@ -114,6 +114,19 @@ only in its title/copy/colors.
   a shell 20–23m up (tallest crest ≈17m), facing along the path, banking by the
   signed turn rate, alternating flaps and glides (hinged extruded-slab wings,
   the right one inside a scale-x(-1) mirror).
+- **Companion** — `Companion.jsx` drives `BoyCharacter.jsx` (built like
+  `Character.jsx`: capsules + lathed torso, toon + outlines; teal aloha shirt,
+  khaki shorts). His pose reads a mutable `motion` {speed, swim} (the Raptor
+  pattern) instead of the global `player`. He follows her breadcrumb trail
+  (a point every 0.3m she moves), so he goes around the pali and stops at the
+  ocean collider without collision of his own. Speed = her speed + a
+  proportional term on trail lag, holding `GAP` (1.7m) behind, up to 1.35× her
+  walk speed to catch up. The trail clears when she's within `GAP` in a
+  straight line (she turned back), and he respawns behind her past 30m. He's
+  drawn `SIDE` (1m) to her right so the camera sees both; that offset folds in
+  if it would put him up a cliff. Hops 0.18s after her jumps, swims in the
+  lagoon, faces her when idle. Mounted after `<Player />` in `App.jsx` so her
+  walker steps first each frame. `window.__companion` exposes his state.
 - **Music zones** — `useAudio.js` + `zoneConfig.js` (Lanikai Beach, Kualoa
   Valley, Mokoli'i Point, Ranch Uplands); identical mechanism to camille-galaxy.
 
@@ -127,6 +140,8 @@ only in its title/copy/colors.
   `components/creatures/RaptorPack.jsx`; flight loops in `FLIGHTS` in
   `PterodactylFlock.jsx`; colors in `RAPTOR_PALETTES` / `PTERO_PALETTES`
 - World scale / speeds / camera feel / spawn: `src/constants/worldConfig.js`
+- Companion: follow distance / side offset / catch-up at the top of
+  `components/Companion.jsx`; his look and palette in `BoyCharacter.jsx`
 
 ## TODO / future
 - Real songs for the four zones.
