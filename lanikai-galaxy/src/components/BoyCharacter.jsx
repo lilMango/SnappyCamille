@@ -4,14 +4,11 @@ import { RoundedBox } from '@react-three/drei';
 import * as THREE from 'three';
 import { toonGradient, addOutlines } from '../utils/toon';
 
-// Palette: warm tan skin, short black hair, teal aloha shirt with cream
-// hibiscus dots, khaki shorts, white low-top sneakers.
+// Palette: warm tan skin, short black hair, plain teal tee, khaki shorts,
+// white low-top sneakers.
 const SKIN = '#e2b48c';
 const HAIR = '#1f1a17';
-const HAIR_HI = '#352a24';
 const SHIRT = '#2a9d8f';
-const SHIRT_DK = '#218377';
-const FLOWER = '#f6ecd2';
 const SHORTS = '#c8b48a';
 const SHORTS_DK = '#ae9a72';
 const SHOE = '#f4f1ea';
@@ -19,16 +16,6 @@ const SHOE_SOLE = '#d9d4c8';
 const SOCK = '#ffffff';
 
 const grad = toonGradient;
-
-// Flower dots on the shirt front/back: [x, y, z-sign].
-const FLOWERS = [
-  [-0.09, 1.3, 1],
-  [0.07, 1.17, 1],
-  [-0.05, 1.08, 1],
-  [0.1, 1.33, -1],
-  [-0.08, 1.2, -1],
-  [0.03, 1.07, -1],
-];
 
 /**
  * The companion: a cel-shaded, anime-proportioned young man built the same way
@@ -152,30 +139,11 @@ const BoyCharacter = forwardRef(function BoyCharacter({ motion }, ref) {
               <meshToonMaterial color={SHORTS} gradientMap={grad()} />
             </mesh>
 
-            {/* ==== Torso: lathed aloha shirt, worn untucked ==== */}
+            {/* ==== Torso: lathed plain teal shirt, worn untucked ==== */}
             <mesh castShadow position={[0, 0.98, 0]}>
               <latheGeometry args={[torsoPts, 24]} />
               <meshToonMaterial color={SHIRT} gradientMap={grad()} side={THREE.DoubleSide} />
             </mesh>
-            {/* button placket */}
-            <mesh position={[0, 1.18, 0.168]} rotation={[0.03, 0, 0]}>
-              <capsuleGeometry args={[0.014, 0.3, 4, 8]} />
-              <meshToonMaterial color={SHIRT_DK} gradientMap={grad()} />
-            </mesh>
-            {/* hibiscus dots */}
-            {FLOWERS.map(([x, y, zs], i) => (
-              <mesh key={i} position={[x, y, zs * 0.172]} scale={[1, 1, 0.35]}>
-                <sphereGeometry args={[0.028, 10, 10]} />
-                <meshToonMaterial color={FLOWER} gradientMap={grad()} />
-              </mesh>
-            ))}
-            {/* camp collar: two flat lapels at the open neck */}
-            {[-1, 1].map((s) => (
-              <mesh key={s} position={[s * 0.06, 1.39, 0.1]} rotation={[0.5, s * 0.5, s * 0.5]} scale={[1, 1, 0.35]}>
-                <capsuleGeometry args={[0.035, 0.06, 4, 8]} />
-                <meshToonMaterial color={SHIRT_DK} gradientMap={grad()} />
-              </mesh>
-            ))}
 
             {/* ==== Arms: short sleeves over bare forearms ==== */}
             {[
@@ -211,7 +179,7 @@ const BoyCharacter = forwardRef(function BoyCharacter({ motion }, ref) {
             </mesh>
 
             {/* ==== Hair: short, tousled ==== */}
-            {/* main cap, a little higher at the front than hers (short cut) */}
+            {/* main cap: its smooth front edge is the fringe across the forehead */}
             <mesh castShadow position={[0, 1.73, -0.02]} scale={[1.04, 1.02, 1.05]}>
               <sphereGeometry args={[0.3, 28, 28, 0, Math.PI * 2, 0, Math.PI * 0.56]} />
               <meshToonMaterial color={HAIR} gradientMap={grad()} />
@@ -226,17 +194,6 @@ const BoyCharacter = forwardRef(function BoyCharacter({ motion }, ref) {
               <mesh key={s} position={[s * 0.275, 1.66, 0.05]} scale={[0.45, 1, 0.7]}>
                 <capsuleGeometry args={[0.05, 0.06, 6, 12]} />
                 <meshToonMaterial color={HAIR} gradientMap={grad()} />
-              </mesh>
-            ))}
-            {/* swept fringe tufts over the forehead */}
-            {[
-              [-0.12, 0.35],
-              [0.0, 0.0],
-              [0.12, -0.35],
-            ].map(([x, rz]) => (
-              <mesh key={x} position={[x, 1.84, 0.2]} rotation={[1.1, 0, rz]} scale={[1, 1, 0.6]}>
-                <capsuleGeometry args={[0.065, 0.08, 6, 12]} />
-                <meshToonMaterial color={HAIR_HI} gradientMap={grad()} />
               </mesh>
             ))}
           </group>

@@ -115,7 +115,7 @@ only in its title/copy/colors.
   signed turn rate, alternating flaps and glides (hinged extruded-slab wings,
   the right one inside a scale-x(-1) mirror).
 - **Companion** — `Companion.jsx` drives `BoyCharacter.jsx` (built like
-  `Character.jsx`: capsules + lathed torso, toon + outlines; teal aloha shirt,
+  `Character.jsx`: capsules + lathed torso, toon + outlines; plain teal shirt,
   khaki shorts). His pose reads a mutable `motion` {speed, swim} (the Raptor
   pattern) instead of the global `player`. He follows her breadcrumb trail
   (a point every 0.3m she moves), so he goes around the pali and stops at the
