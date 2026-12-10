@@ -4,6 +4,7 @@ import { RoundedBox } from '@react-three/drei';
 import * as THREE from 'three';
 import { player } from '../store';
 import { toonGradient, addOutlines } from '../utils/toon';
+import Face from './Face';
 
 // Palette: fair skin, brownish-black hair in a bun, cream halter top,
 // grey cargo pants, white/gum Adidas Sambas.
@@ -202,6 +203,7 @@ const Character = forwardRef(function Character(_props, ref) {
             <sphereGeometry args={[0.3, 28, 28]} />
             <meshToonMaterial color={SKIN} gradientMap={grad()} />
           </mesh>
+          <Face who="her" center={[0, 1.66, 0]} style="sparkly" />
 
           {/* ==== Hair: smooth sculpted mass — cap, nape, side pieces, bun ==== */}
           {/* main cap (covers crown, back, sides; open at the face, +Z) */}
