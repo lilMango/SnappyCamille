@@ -26,10 +26,11 @@ bun run build:deploy # build -> copy to ../public/lanikai -> ../deploy.sh (FTP)
 
 ## Shared with camille-galaxy (copied, not linked)
 These are verbatim copies — if you fix a bug in one project, port it to the other:
-`utils/sphere.js`, `utils/toon.js`, `hooks/useSphereWalker.js` (only its
+`utils/sphere.js`, `utils/toon.js` (except: Lanikai's `addOutlines` skips meshes
+with `userData.noOutline`, used by the faces), `hooks/useSphereWalker.js` (only its
 collider import path differs: `islandLayout`), `useKeyboardControls.js`,
 `useProximityNote.js`, `useAudio.js`, `components/FollowCamera.jsx`,
-`Character.jsx`, `Player.jsx`, `Anchor.jsx`, `AudioController.jsx`,
+`Character.jsx` (except: Lanikai's mounts `<Face />`), `Player.jsx`, `Anchor.jsx`, `AudioController.jsx`,
 `ui/Hud.jsx`, `ui/MobileJoystick.jsx`, `store.js`. `ui/IntroScreen.jsx` differs
 only in its title/copy/colors.
 
@@ -127,6 +128,29 @@ only in its title/copy/colors.
   if it would put him up a cliff. Hops 0.18s after her jumps, swims in the
   lagoon, faces her when idle. Mounted after `<Player />` in `App.jsx` so her
   walker steps first each frame. `window.__companion` exposes his state.
+- **Faces** — `Face.jsx`, mounted in each character's body group at the head
+  sphere's center (`<Face who="her" center={[0, 1.66, 0]} style="sparkly" />`,
+  `<Face who="him" center={[0, 1.68, 0]} motion={motion} />`). Every part is a
+  flat unlit shape (shared `CircleGeometry` / half-`TorusGeometry` /
+  `CapsuleGeometry`) laid on the head ellipsoid 4mm out along its normal, with
+  `polygonOffset` and `userData.noOutline`. Eyes sit low, just under each fringe
+  (`LAYOUT`: her bangs come down lower than his). Expressions are per-part
+  weights blended over ~0.12s (`EXPRESSIONS`): `swim` (swim > 0.5: happy "^ ^"
+  eyes), `surprised` (in the air: wide eyes, "o" mouth; his comes on his
+  delayed hop), `close` (both heads within `NEAR` 2.5m and idle: smile + blush,
+  the usual resting look), `walk`, `idle`. Blinks every 2–5s (20% double),
+  only with open eyes. Each face registers its world head position in a
+  module-level `heads` map for the "close" test. The current state is on
+  `window.__player.expression` / `window.__companion.expression` (plus a
+  `.blinks` counter); `window.__faceForce = 'surprised'` pins both faces (dev).
+  `FACE_STYLES` (`sweet`, `sparkly`, `sleepy`) are the eye looks for a future
+  avatar picker. Cost: 16 meshes for her, 12 for him; about 18 draw calls
+  visible at once (hidden parts are `visible = false`).
+- **Face lab (dev only)** — `face-lab.html` + `dev/faceLab.jsx`: both
+  characters on a turntable with orbit controls, at
+  http://localhost:1339/lanikai/face-lab.html (`?cam=front|close-her|close-him|side`).
+  Not in the build (Vite only builds `index.html`). Drive states from the
+  console, e.g. `__player.grounded = false`, `__player.swim = 1`.
 - **Music zones** — `useAudio.js` + `zoneConfig.js` (Lanikai Beach, Kualoa
   Valley, Mokoli'i Point, Ranch Uplands); identical mechanism to camille-galaxy.
 
@@ -142,6 +166,9 @@ only in its title/copy/colors.
 - World scale / speeds / camera feel / spawn: `src/constants/worldConfig.js`
 - Companion: follow distance / side offset / catch-up at the top of
   `components/Companion.jsx`; his look and palette in `BoyCharacter.jsx`
+- Faces: eye/mouth placement per character in `LAYOUT`, expressions in
+  `EXPRESSIONS`, timing in `BLEND_TIME` / `BLINK` / `NEAR`, eye looks in
+  `FACE_STYLES`, colors in `DEFAULT_PALETTE` (all at the top of `Face.jsx`)
 
 ## TODO / future
 - Real songs for the four zones.

@@ -40,7 +40,8 @@ export function addOutlines(root, thickness = 0.02) {
   const added = [];
   const targets = [];
   root.traverse((obj) => {
-    if (obj.isMesh && !obj.userData.isOutline) targets.push(obj);
+    // userData.noOutline opts a mesh out (tiny face parts would get blobby shells)
+    if (obj.isMesh && !obj.userData.isOutline && !obj.userData.noOutline) targets.push(obj);
   });
   for (const mesh of targets) {
     const geo = mesh.geometry;

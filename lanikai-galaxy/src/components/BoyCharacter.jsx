@@ -3,6 +3,7 @@ import { useFrame } from '@react-three/fiber';
 import { RoundedBox } from '@react-three/drei';
 import * as THREE from 'three';
 import { toonGradient, addOutlines } from '../utils/toon';
+import Face from './Face';
 
 // Palette: warm tan skin, short black hair, plain teal tee, khaki shorts,
 // white low-top sneakers.
@@ -177,6 +178,7 @@ const BoyCharacter = forwardRef(function BoyCharacter({ motion }, ref) {
               <sphereGeometry args={[0.3, 28, 28]} />
               <meshToonMaterial color={SKIN} gradientMap={grad()} />
             </mesh>
+            <Face who="him" center={[0, 1.68, 0]} motion={motion} />
 
             {/* ==== Hair: short, tousled ==== */}
             {/* main cap: its smooth front edge is the fringe across the forehead */}
