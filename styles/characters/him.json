@@ -1,0 +1,38 @@
+{
+  "name": "him",
+  "phenotype": {
+    "gender": 1.0,
+    "age": 0.5,
+    "muscle": 0.55,
+    "weight": 0.48,
+    "proportions": 0.7,
+    "height": 0.55,
+    "firmness": 0.55,
+    "race": {
+      "asian": 0.6,
+      "caucasian": 0.3,
+      "african": 0.1
+    }
+  },
+  "skin_mhmat": "young_asian_male/young_asian_male.mhmat",
+  "skin_material_type": "GAMEENGINE",
+  "eyes": "high-poly/high-poly.mhclo",
+  "eyes_material_type": "MAKESKIN",
+  "eyebrows": "eyebrow002/eyebrow002.mhclo",
+  "eyelashes": "eyelashes02/eyelashes02.mhclo",
+  "teeth": "teeth_base/teeth_base.mhclo",
+  "hair": "short02/short02.mhclo",
+  "clothes": [
+    "elvs_hooded_sweat_jacket1/elvs_hooded_sweat_jacket1.mhclo",
+    "toigo_wool_pants/toigo_wool_pants.mhclo",
+    "shoes02/shoes02.mhclo"
+  ],
+  "offsets": {
+    "elvs_hooded_sweat_jacket1": 0.006,
+    "toigo_wool_pants": 0.0
+  },
+  "rig": "game_engine",
+  "export": {
+    "maxTex": 1024
+  }
+}

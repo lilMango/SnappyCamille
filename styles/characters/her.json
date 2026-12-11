@@ -1,0 +1,46 @@
+{
+  "name": "her",
+  "phenotype": {
+    "gender": 0.0,
+    "age": 0.5,
+    "muscle": 0.45,
+    "weight": 0.42,
+    "proportions": 0.7,
+    "height": 0.52,
+    "cupsize": 0.45,
+    "firmness": 0.55,
+    "race": {
+      "asian": 0.6,
+      "caucasian": 0.3,
+      "african": 0.1
+    }
+  },
+  "skin_mhmat": "young_asian_female/young_asian_female.mhmat",
+  "skin_material_type": "GAMEENGINE",
+  "eyes": "high-poly/high-poly.mhclo",
+  "eyes_material_type": "MAKESKIN",
+  "eyebrows": "eyebrow001/eyebrow001.mhclo",
+  "eyelashes": "eyelashes01/eyelashes01.mhclo",
+  "teeth": "teeth_base/teeth_base.mhclo",
+  "hair": "rehmanpolanski_hair_bun_brown/rehmanpolanski_hair_bun_brown.mhclo",
+  "clothes": [
+    "toigo_fisherman_sweater/toigo_fisherman_sweater.mhclo",
+    "mindfront_cardigan_long_open_front/mindfront_cardigan_long_open_front.mhclo",
+    "cortu_cargo_pants/cortu_cargo_pants.mhclo",
+    "toigo_ankle_boots_female/toigo_ankle_boots_female.mhclo"
+  ],
+  "rig": "game_engine",
+  "offsets": {
+    "mindfront_cardigan_long_open_front": 0.022,
+    "toigo_fisherman_sweater": 0.003,
+    "cortu_cargo_pants": -0.002
+  },
+  "export": {
+    "maxTex": 1024
+  },
+  "trim": {
+    "toigo_fisherman_sweater": {
+      "maxAbsX": 0.19
+    }
+  }
+}
