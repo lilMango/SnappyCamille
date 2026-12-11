@@ -2,5 +2,6 @@
 
 - **Style 1: cute cel** (`style-1-cute-cel.*`): chibi characters, ink outlines, flat toon bands, warm key light and cool rim light. Matches Lanikai Galaxy.
 - **Style 2: hyperreal** (`style-2-hyperreal.jpg`): live three.js renders with realistic proportions and materials and film lighting (physical sky, haze, light shafts, wet reflections, bloom, depth of field, colour grade). Frames and source in `style-2-3d/`. The first, hand-drawn SVG draft is in `archive/`.
+- **Style 3: realistic** (`style-3-realistic.jpg`): Style 2 plus sky/neon image-based lighting, ambient occlusion, a natural film tone curve, surface detail maps, rebuilt people and real-world clutter. Frames and source in `style-3-3d/`.
 
 Original art only: no real brands, logos, text or copied game art. Reference branch, not for merging.
