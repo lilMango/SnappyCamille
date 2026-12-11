@@ -280,7 +280,7 @@ function sneaker(parent, colour, sole = '#f4f1ea') {
 }
 
 /** A dressed adult. Options as person() in lib.js, plus eye, lip, coatStyle ('trench' | 'bomber'). */
-export function person5({ height = 1.64, male = false, coat = '#b8862f', coatStyle, pants = '#2f3542', pantsKind = 'wool', hair = '#1a120e', hairStyle = 'bun', skin = '#d9a988', eye, scarf = null, shoes = '#ece6da', stride = 0, armSwing = null, bag = null, umbrella = null, seed = 3, headTurn = 0 } = {}) {
+export function person5({ height = 1.64, male = false, coat = '#b8862f', coatStyle, pants = '#2f3542', pantsKind = 'wool', hair = '#1a120e', hairStyle = 'bun', skin = '#d9a988', eye, scarf = null, shoes = '#ece6da', stride = 0, armSwing = null, bag = null, umbrella = null, seed = 3, headTurn = 0, sit = false, lean = 0 } = {}) {
   coatStyle = coatStyle ?? (male ? 'bomber' : 'trench');
   const root = new THREE.Group();
   const g = new THREE.Group();
@@ -293,24 +293,24 @@ export function person5({ height = 1.64, male = false, coat = '#b8862f', coatSty
   for (const [side, sw] of [[-1, stride], [1, -stride]]) {
     const hip = new THREE.Group();
     hip.position.set(side * 0.085, 0.88, 0);
-    hip.rotation.x = sw;
+    hip.rotation.x = sit ? -1.42 + sw * 0.3 : sw;
     g.add(hip);
     mesh(new THREE.CylinderGeometry(0.074, 0.056, 0.42, 18), pantsM, hip, [0, -0.21, 0]);
     const knee = new THREE.Group();
     knee.position.y = -0.42;
-    knee.rotation.x = Math.max(0, -sw) * 0.6 + 0.03;
+    knee.rotation.x = sit ? 1.38 - sw * 0.3 : Math.max(0, -sw) * 0.6 + 0.03;
     hip.add(knee);
     mesh(new THREE.SphereGeometry(0.057, 16, 12), pantsM, knee);
     mesh(new THREE.CylinderGeometry(0.054, 0.045, 0.38, 18), pantsM, knee, [0, -0.19, 0]);
     mesh(new THREE.CylinderGeometry(0.048, 0.05, 0.03, 16), pantsM, knee, [0, -0.375, 0]); // hem
     const foot = new THREE.Group();
     foot.position.y = -0.4;
-    foot.rotation.x = -(sw + knee.rotation.x) * 0.9;
+    foot.rotation.x = sit ? 0.05 : -(sw + knee.rotation.x) * 0.9;
     knee.add(foot);
     sneaker(foot, shoes);
   }
   // torso garment: lathe profile, elliptical section
-  const prof = coatStyle === 'trench'
+  const prof = coatStyle === 'trench' && !sit
     ? [[0.238, 0.56], [0.22, 0.7], [0.195, 0.86], [0.17, 0.98], [0.158, 1.04], [0.172, 1.16], [0.188, 1.27], [0.19, 1.33], [0.17, 1.38], [0.11, 1.43], [0.07, 1.455]]
     : [[0.17, 0.86], [0.18, 0.9], [0.178, 1.0], [0.18, 1.12], [0.195, 1.25], [0.198, 1.33], [0.175, 1.38], [0.11, 1.43], [0.07, 1.455]];
   const DEPTH = 0.68;
@@ -397,5 +397,6 @@ export function person5({ height = 1.64, male = false, coat = '#b8862f', coatSty
     mesh(new THREE.CylinderGeometry(0.007, 0.007, 0.95, 6), rib, g, [0.12, 1.55, 0.08]);
     mesh(new THREE.TorusGeometry(0.035, 0.009, 8, 16, Math.PI), new THREE.MeshStandardMaterial({ color: '#2a2a2a' }), g, [0.12 + 0.035, 1.08, 0.08], [0, 0, Math.PI]);
   }
+  if (sit) { g.position.y = -0.4 * (height / 1.65); g.rotation.x = lean; }
   return root;
 }

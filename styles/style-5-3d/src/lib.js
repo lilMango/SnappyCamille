@@ -831,12 +831,15 @@ export function branchTree(pos, { seed = 1, height = 8, trunkR = 0.25, depth = 5
   const leafAt = (p, s = 1) => clusters.push({ c: p.clone(), r: new THREE.Vector3(clusterR * s, clusterR * 0.8 * s, clusterR * s), n: Math.round(perCluster * s) });
   const grow = (start, dir, len, rad, d) => {
     let p = start.clone(), dc = dir.clone();
-    const steps = 3;
+    const steps = d < 2 ? 6 : 3;
+    const bend = new THREE.Vector3((R() - 0.5) * 0.12, (R() - 0.5) * 0.06, (R() - 0.5) * 0.12); // smooth, consistent curve for big limbs
     for (let k = 0; k < steps; k++) {
       const n = p.clone().addScaledVector(dc, len / steps);
       const r0 = rad * (1 - (k / steps) * (1 - radRatio) * 0.8), r1 = rad * (1 - ((k + 1) / steps) * (1 - radRatio) * 0.8);
-      seg(p, n, r0, r1, d === 0 ? 10 : d < 3 ? 7 : 5);
-      dc.add(new THREE.Vector3((R() - 0.5) * 0.25, (R() - 0.5) * 0.15, (R() - 0.5) * 0.25));
+      seg(p, n, r0, r1, d === 0 ? 12 : d < 3 ? 9 : 5);
+      if (d < 3) { const j = new THREE.SphereGeometry(r1 * 1.02, d === 0 ? 12 : 8, 6); j.translate(n.x, n.y, n.z); geos.push(j.toNonIndexed ? j : j); }
+      if (d < 2) dc.add(bend);
+      else dc.add(new THREE.Vector3((R() - 0.5) * 0.25, (R() - 0.5) * 0.15, (R() - 0.5) * 0.25));
       if (style === 'willow' && d >= depth - 1) dc.y -= 0.25;
       dc.normalize();
       p = n;
