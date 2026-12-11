@@ -1,0 +1,251 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>Koyo Planet · Style 2 (hyperreal)</title>
+<style>
+  body{margin:0;background:#0b0a12;font-family:-apple-system,Segoe UI,Roboto,sans-serif;color:#efe6da}
+  .sheet{width:1200px;padding:36px 40px 40px;box-sizing:border-box;background:linear-gradient(180deg,#14111e,#0b0a12)}
+  h1{margin:0;font-size:34px;font-weight:700;letter-spacing:.3px}
+  h1 span{color:#e9a25b}
+  .sub{margin:6px 0 24px;color:#b9aeb8;font-size:15px;max-width:1000px;line-height:1.4}
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+  .card svg{width:100%;height:auto;display:block;border-radius:10px;box-shadow:0 14px 40px rgba(0,0,0,.55)}
+  .name{font-weight:700;margin-top:10px;font-size:16px}
+  .note{color:#b3a9b4;font-size:12.5px;margin-top:3px;line-height:1.4}
+</style></head><body>
+<div class="sheet">
+<h1>Kōyō Planet · <span>Style 2: hyperreal</span></h1>
+<div class="sub">Realistic proportions and materials, film lighting: low sun, haze and light rays, wet reflections, bloom, a warm/teal colour grade and a soft vignette. In-game target: "stylized realism" that runs on a phone (PBR materials, bloom, fog, screen-space light rays, planar reflections on wet streets). Original art; no real brands or text.</div>
+
+<svg width="0" height="0" style="position:absolute"><defs>
+  <filter id="grain" x="0" y="0" width="100%" height="100%">
+    <feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="3" result="n"/>
+    <feColorMatrix in="n" type="saturate" values="0" result="g"/>
+    <feComponentTransfer in="g" result="ga"><feFuncA type="linear" slope=".07"/></feComponentTransfer>
+    <feBlend in="SourceGraphic" in2="ga" mode="overlay"/>
+  </filter>
+  <filter id="bloom" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="9" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+  <filter id="bloomS" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="3" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+  <filter id="haze"><feGaussianBlur stdDeviation="18"/></filter>
+  <filter id="blur2"><feGaussianBlur stdDeviation="2"/></filter>
+  <filter id="blur5"><feGaussianBlur stdDeviation="5"/></filter>
+  <filter id="ripple" x="0" y="0" width="100%" height="100%">
+    <feTurbulence type="fractalNoise" baseFrequency=".01 .18" numOctaves="2" seed="7" result="t"/>
+    <feDisplacementMap in="SourceGraphic" in2="t" scale="14" xChannelSelector="R" yChannelSelector="G"/>
+  </filter>
+  <filter id="woodgrain" x="0" y="0" width="100%" height="100%">
+    <feTurbulence type="fractalNoise" baseFrequency=".02 .5" numOctaves="3" seed="11" result="t"/>
+    <feColorMatrix in="t" type="matrix" values="0 0 0 0 .25  0 0 0 0 .14  0 0 0 0 .07  0 0 0 .5 0" result="w"/>
+    <feComposite in="w" in2="SourceGraphic" operator="in" result="wc"/>
+    <feBlend in="wc" in2="SourceGraphic" mode="multiply"/>
+  </filter>
+  <filter id="foliage" x="-10%" y="-10%" width="120%" height="120%">
+    <feTurbulence type="fractalNoise" baseFrequency=".06" numOctaves="3" seed="5" result="t"/>
+    <feDisplacementMap in="SourceGraphic" in2="t" scale="26" xChannelSelector="R" yChannelSelector="G"/>
+  </filter>
+  <radialGradient id="vig" cx=".5" cy=".5" r=".75"><stop offset=".55" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".55"/></radialGradient>
+  <linearGradient id="nightSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#070b1f"/><stop offset=".7" stop-color="#25204a"/><stop offset="1" stop-color="#5a2f55"/></linearGradient>
+  <linearGradient id="asphalt" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#15141e"/><stop offset="1" stop-color="#07070c"/></linearGradient>
+  <linearGradient id="goldSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4f6a8c"/><stop offset=".45" stop-color="#e8b57c"/><stop offset=".8" stop-color="#ffcf8a"/><stop offset="1" stop-color="#f19a52"/></linearGradient>
+  <linearGradient id="verm" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#6e170c"/><stop offset=".35" stop-color="#d23a1c"/><stop offset=".55" stop-color="#f2683a"/><stop offset="1" stop-color="#7d1a0d"/></linearGradient>
+  <linearGradient id="vermDark" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#3d0d07"/><stop offset=".5" stop-color="#8a2210"/><stop offset="1" stop-color="#3d0d07"/></linearGradient>
+  <linearGradient id="ray" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff2cc" stop-opacity=".55"/><stop offset="1" stop-color="#fff2cc" stop-opacity="0"/></linearGradient>
+  <linearGradient id="stone" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8b7d6e"/><stop offset="1" stop-color="#3f362f"/></linearGradient>
+  <radialGradient id="sun" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#fffbe8"/><stop offset=".3" stop-color="#ffe4a3" stop-opacity=".9"/><stop offset="1" stop-color="#ff9c4a" stop-opacity="0"/></radialGradient>
+  <radialGradient id="leafSSS" cx=".5" cy=".55" r=".6"><stop offset="0" stop-color="#ffd27a"/><stop offset=".45" stop-color="#ff6a1f"/><stop offset=".85" stop-color="#b8160f"/><stop offset="1" stop-color="#5e0a08"/></radialGradient>
+  <linearGradient id="skinR" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#6b4636"/><stop offset=".55" stop-color="#c58f6d"/><stop offset=".85" stop-color="#f3c49a"/><stop offset="1" stop-color="#ffe0b8"/></linearGradient>
+  <linearGradient id="coat" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#2a1d14"/><stop offset=".6" stop-color="#7a5232"/><stop offset=".9" stop-color="#c98d55"/><stop offset="1" stop-color="#f0bb7c"/></linearGradient>
+  <linearGradient id="hairR" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#0d0806"/><stop offset=".8" stop-color="#2d1a12"/><stop offset="1" stop-color="#8a5a3a"/></linearGradient>
+  <linearGradient id="denim" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#121826"/><stop offset=".7" stop-color="#34405a"/><stop offset="1" stop-color="#6f7f9f"/></linearGradient>
+  <linearGradient id="water" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3b2a2a"/><stop offset="1" stop-color="#120d10"/></linearGradient>
+  <linearGradient id="fujiSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1d2a4d"/><stop offset=".5" stop-color="#8c6c8a"/><stop offset=".8" stop-color="#f4a56b"/><stop offset="1" stop-color="#ffd08a"/></linearGradient>
+  <linearGradient id="snow" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#7c8aa8"/><stop offset=".5" stop-color="#dfe4f0"/><stop offset="1" stop-color="#ffe2c4"/></linearGradient>
+  <linearGradient id="mtn" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#1e2238"/><stop offset=".55" stop-color="#3b3552"/><stop offset="1" stop-color="#8b5a5a"/></linearGradient>
+  <linearGradient id="glass" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffffff" stop-opacity=".35"/><stop offset=".4" stop-color="#ffffff" stop-opacity=".05"/><stop offset="1" stop-color="#ffffff" stop-opacity=".18"/></linearGradient>
+</defs></svg>
+
+<div class="grid">
+
+<!-- 1 TOKYO WET CROSSING -->
+<div class="card"><svg viewBox="0 0 560 320">
+  <rect width="560" height="320" fill="url(#nightSky)"/>
+  <!-- far towers -->
+  <g fill="#0f0e22"><rect x="0" y="60" width="70" height="120"/><rect x="60" y="20" width="60" height="160"/><rect x="118" y="70" width="80" height="110"/><rect x="360" y="40" width="70" height="140"/><rect x="425" y="0" width="60" height="180"/><rect x="480" y="55" width="80" height="125"/></g>
+  <g fill="#ffd89a" opacity=".55">
+    <rect x="70" y="40" width="4" height="5"/><rect x="82" y="40" width="4" height="5"/><rect x="94" y="52" width="4" height="5"/><rect x="70" y="64" width="4" height="5"/><rect x="106" y="76" width="4" height="5"/><rect x="82" y="88" width="4" height="5"/>
+    <rect x="436" y="20" width="4" height="5"/><rect x="448" y="32" width="4" height="5"/><rect x="460" y="20" width="4" height="5"/><rect x="436" y="56" width="4" height="5"/><rect x="472" y="44" width="4" height="5"/><rect x="448" y="80" width="4" height="5"/>
+  </g>
+  <!-- signs with bloom -->
+  <g filter="url(#bloom)">
+    <rect x="128" y="86" width="60" height="22" rx="3" fill="#ff3d8a"/>
+    <rect x="20" y="96" width="12" height="70" rx="3" fill="#2ee6ff"/>
+    <rect x="370" y="60" width="50" height="50" rx="4" fill="#ffcc33"/>
+    <rect x="492" y="80" width="56" height="16" rx="8" fill="#7d5bff"/>
+    <rect x="300" y="110" width="40" height="12" rx="3" fill="#ff7a2e"/>
+  </g>
+  <g fill="#0f0e22" opacity=".7"><rect x="136" y="92" width="44" height="3"/><rect x="380" y="74" width="30" height="4"/><rect x="380" y="88" width="22" height="4"/></g>
+  <!-- haze band -->
+  <rect x="0" y="150" width="560" height="40" fill="#b07ab0" opacity=".25" filter="url(#haze)"/>
+  <!-- street -->
+  <rect x="0" y="180" width="560" height="140" fill="url(#asphalt)"/>
+  <!-- reflections -->
+  <g filter="url(#ripple)" opacity=".75">
+    <g filter="url(#blur2)">
+      <rect x="128" y="190" width="60" height="70" fill="#ff3d8a" opacity=".55"/>
+      <rect x="20" y="186" width="12" height="110" fill="#2ee6ff" opacity=".55"/>
+      <rect x="370" y="186" width="50" height="90" fill="#ffcc33" opacity=".5"/>
+      <rect x="492" y="186" width="56" height="50" fill="#7d5bff" opacity=".5"/>
+      <rect x="300" y="186" width="40" height="40" fill="#ff7a2e" opacity=".5"/>
+    </g>
+  </g>
+  <!-- crosswalk stripes in perspective -->
+  <g fill="#d8d6e4" opacity=".55">
+    <path d="M150 200h40l-30 120h-60z"/><path d="M215 200h40l-10 120h-60z"/><path d="M280 200h40l10 120h-60z"/><path d="M345 200h40l30 120h-60z"/><path d="M410 200h40l50 120h-60z"/>
+  </g>
+  <g fill="#ff3d8a" opacity=".22" filter="url(#blur2)"><path d="M150 200h40l-30 120h-60z"/></g>
+  <g fill="#ffcc33" opacity=".18" filter="url(#blur2)"><path d="M345 200h40l30 120h-60z"/></g>
+  <!-- figure with umbrella, rim lit -->
+  <g>
+    <path d="M232 168q40-28 80 0z" fill="#1b1a24"/><path d="M232 168q40-28 80 0" stroke="#2ee6ff" stroke-width="1.6" fill="none" opacity=".8"/>
+    <path d="M272 168v40" stroke="#222" stroke-width="2"/>
+    <path d="M262 182q10-6 20 0l4 46h-28z" fill="#151320"/><path d="M282 182l4 46" stroke="#ff3d8a" stroke-width="1.6" opacity=".8"/>
+    <rect x="263" y="228" width="7" height="34" fill="#0f0e18"/><rect x="274" y="228" width="7" height="34" fill="#0f0e18"/>
+    <ellipse cx="272" cy="176" rx="8" ry="9" fill="#2a2030"/>
+    <g opacity=".35" filter="url(#blur2)"><rect x="262" y="264" width="20" height="40" fill="#151320"/></g>
+  </g>
+  <!-- rain streaks -->
+  <g stroke="#cfd8ff" stroke-width="1" opacity=".25"><path d="M30 10l-6 30M90 40l-6 30M150 0l-6 30M210 60l-6 30M330 20l-6 30M390 90l-6 30M450 30l-6 30M510 100l-6 30M250 120l-6 30M470 140l-6 30M120 130l-6 30"/></g>
+  <rect width="560" height="320" fill="url(#vig)"/>
+  <rect width="560" height="320" filter="url(#grain)" fill="#000" opacity=".0"/>
+</svg><div class="name">Tokyo crossing, rain at night</div><div class="note">Wet asphalt mirrors the signs (rippled reflections), haze between the towers, bloom on every light, a figure rim-lit in neon. The hero shot for the Tokyo side.</div></div>
+
+<!-- 2 TORII TUNNEL GOD RAYS -->
+<div class="card"><svg viewBox="0 0 560 320">
+  <rect width="560" height="320" fill="#2a1a12"/>
+  <rect width="560" height="320" fill="url(#goldSky)" opacity=".35"/>
+  <!-- receding gates -->
+  <g>
+    <g transform="translate(280 150) scale(.18)"><rect x="-150" y="-260" width="300" height="34" fill="url(#vermDark)"/><rect x="-120" y="-226" width="40" height="420" fill="url(#vermDark)"/><rect x="80" y="-226" width="40" height="420" fill="url(#vermDark)"/></g>
+    <g transform="translate(280 152) scale(.28)"><rect x="-150" y="-260" width="300" height="34" fill="url(#vermDark)"/><rect x="-120" y="-226" width="40" height="420" fill="url(#vermDark)"/><rect x="80" y="-226" width="40" height="420" fill="url(#vermDark)"/></g>
+    <g transform="translate(280 156) scale(.42)"><rect x="-150" y="-260" width="300" height="34" fill="url(#verm)"/><rect x="-120" y="-226" width="40" height="420" fill="url(#verm)"/><rect x="80" y="-226" width="40" height="420" fill="url(#verm)"/></g>
+    <g transform="translate(280 162) scale(.62)"><rect x="-150" y="-260" width="300" height="34" fill="url(#verm)"/><rect x="-120" y="-226" width="40" height="420" fill="url(#verm)"/><rect x="80" y="-226" width="40" height="420" fill="url(#verm)"/></g>
+    <g transform="translate(280 172) scale(.95)"><rect x="-150" y="-260" width="300" height="34" fill="url(#verm)"/><rect x="-120" y="-226" width="40" height="420" fill="url(#verm)"/><rect x="80" y="-226" width="40" height="420" fill="url(#verm)"/></g>
+  </g>
+  <!-- light shafts between posts -->
+  <g filter="url(#blur5)">
+    <path d="M500 0l60 0-260 320-90 0z" fill="url(#ray)"/>
+    <path d="M400 0l30 0-200 320-50 0z" fill="url(#ray)" opacity=".7"/>
+  </g>
+  <!-- stone steps -->
+  <g fill="url(#stone)"><path d="M150 300h260l20 20H130z"/><path d="M190 270h180l14 18H176z" opacity=".9"/><path d="M220 248h120l10 14H210z" opacity=".8"/></g>
+  <!-- sunlit stripes on steps -->
+  <g fill="#ffd79a" opacity=".45"><path d="M300 300l40 0-8 20h-46z"/><path d="M296 270l26 0-6 18h-30z"/></g>
+  <!-- maple foliage in foreground, out of focus -->
+  <g filter="url(#blur5)" opacity=".9"><circle cx="40" cy="40" r="60" fill="#c3361a"/><circle cx="520" cy="30" r="50" fill="#e0662a"/><circle cx="500" cy="300" r="40" fill="#8e1f10"/></g>
+  <!-- floating dust in light -->
+  <g fill="#fff3d0" opacity=".8"><circle cx="330" cy="120" r="1.6"/><circle cx="360" cy="160" r="1.2"/><circle cx="300" cy="200" r="1.4"/><circle cx="390" cy="90" r="1.1"/><circle cx="350" cy="230" r="1.3"/></g>
+  <rect width="560" height="320" fill="url(#vig)"/>
+</svg><div class="name">Torii tunnel, late sun</div><div class="note">Lacquered vermilion with a sheen, gates fading into shadow, light shafts cutting through with dust, out-of-focus maples framing the shot.</div></div>
+
+<!-- 3 MAPLE MACRO -->
+<div class="card"><svg viewBox="0 0 560 320">
+  <rect width="560" height="320" fill="#1a1208"/>
+  <circle cx="420" cy="90" r="160" fill="url(#sun)" opacity=".9"/>
+  <!-- bokeh -->
+  <g filter="url(#blur5)" opacity=".7"><circle cx="80" cy="70" r="22" fill="#ff8a2a"/><circle cx="140" cy="250" r="30" fill="#c22a12"/><circle cx="500" cy="250" r="26" fill="#ffb347"/><circle cx="60" cy="200" r="16" fill="#ffd27a"/><circle cx="330" cy="40" r="14" fill="#ffe7b0"/></g>
+  <!-- branch -->
+  <path d="M0 260q150-40 300-60t260-10" stroke="#2b1a10" stroke-width="10" fill="none"/>
+  <path d="M0 256q150-40 300-60t260-10" stroke="#8a5a32" stroke-width="2" fill="none" opacity=".6"/>
+  <!-- leaf with subsurface scattering -->
+  <g transform="translate(270 150) rotate(-12)">
+    <path d="M0 -110l26 56 40-30-8 56 58-4-44 40 40 30-62 4 8 56-52-38-6 70-6-70-52 38 8-56-62-4 40-30-44-40 58 4-8-56 40 30z" fill="url(#leafSSS)"/>
+    <g stroke="#ffe0a0" stroke-width="1.6" fill="none" opacity=".75">
+      <path d="M0 70v-170"/><path d="M0 20l-80-36M0 20l80-36M0 40l-70 14M0 40l70 14M0 0l-40-70M0 0l40-70"/>
+    </g>
+    <g stroke="#7a0f0a" stroke-width=".8" fill="none" opacity=".4"><path d="M-30 -10l-10-14M30 -10l10-14M-50 10l-14 4M50 10l14 4"/></g>
+    <path d="M0 -110l26 56 40-30-8 56 58-4" stroke="#ffe6a8" stroke-width="2.4" fill="none" opacity=".8" filter="url(#bloomS)"/>
+  </g>
+  <!-- water droplet -->
+  <g transform="translate(300 138)"><ellipse rx="8" ry="10" fill="#ffd8a0" opacity=".35"/><ellipse cx="-2" cy="-4" rx="2.4" ry="3" fill="#fff" opacity=".9"/><ellipse rx="8" ry="10" fill="none" stroke="#7a1d0c" stroke-width="1" opacity=".5"/></g>
+  <rect width="560" height="320" fill="url(#vig)"/>
+</svg><div class="name">Maple leaf, backlit macro</div><div class="note">Light shining through the leaf (subsurface glow), visible veins, a water droplet, creamy bokeh behind. The look for close-ups and the intro screen.</div></div>
+
+<!-- 4 CHARACTER, REALISTIC PROPORTIONS -->
+<div class="card"><svg viewBox="0 0 560 320">
+  <rect width="560" height="320" fill="url(#goldSky)"/>
+  <circle cx="470" cy="120" r="120" fill="url(#sun)"/>
+  <g filter="url(#foliage)" opacity=".85"><circle cx="40" cy="80" r="70" fill="#9c2a12"/><circle cx="120" cy="40" r="50" fill="#d4561e"/><circle cx="20" cy="200" r="60" fill="#7a1a0c"/></g>
+  <rect x="0" y="270" width="560" height="50" fill="#3a2418"/>
+  <g fill="#e0662a" opacity=".55"><ellipse cx="200" cy="290" rx="6" ry="2"/><ellipse cx="320" cy="300" rx="5" ry="2"/><ellipse cx="420" cy="285" rx="6" ry="2"/><ellipse cx="90" cy="300" rx="5" ry="2"/></g>
+  <!-- long shadow -->
+  <path d="M280 300l-190 12-6-8 190-10z" fill="#120a06" opacity=".45" filter="url(#blur2)"/>
+  <!-- figure 3/4 view, realistic proportions -->
+  <g>
+    <path d="M268 210l-6 90h10l8-84zM288 210l2 90h10l-2-90z" fill="url(#denim)"/>
+    <path d="M262 300h14v6h-16zM290 300h14l2 6h-16z" fill="#e9e2d6"/>
+    <path d="M254 120q26-10 48 0l10 100q-34 8-68 0z" fill="url(#coat)"/>
+    <path d="M258 126l-14 82 9 2 14-70zM300 126l10 80-8 3-12-66z" fill="url(#coat)"/>
+    <path d="M266 118q12 8 26 0l2 10q-15 8-30 0z" fill="#6e1f2c"/>
+    <rect x="272" y="104" width="12" height="16" fill="url(#skinR)"/>
+    <ellipse cx="279" cy="90" rx="16" ry="20" fill="url(#skinR)"/>
+    <path d="M262 92q-2-30 18-32q20 2 20 26q-8-10-20-10q-10 0-18 16z" fill="url(#hairR)"/>
+    <path d="M262 88q-6 26 2 44l8-4q-6-18-4-38z" fill="url(#hairR)"/>
+    <circle cx="284" cy="62" r="9" fill="url(#hairR)"/>
+    <!-- rim -->
+    <path d="M296 76q6 14 0 30M304 126l10 92M312 208l-2-80" stroke="#ffe7b8" stroke-width="2" fill="none" opacity=".9" filter="url(#bloomS)"/>
+  </g>
+  <!-- light shafts -->
+  <g filter="url(#blur5)"><path d="M560 40l0 40-420 240-80 0z" fill="url(#ray)" opacity=".5"/></g>
+  <rect width="560" height="320" fill="url(#vig)"/>
+</svg><div class="name">Her, realistic proportions</div><div class="note">Adult proportions instead of chibi, a wool coat with fabric shading, a strong back-light rim and a long shadow. Faces would be modelled, not drawn on. (Big change from Style 1.)</div></div>
+
+<!-- 5 KYOTO CANAL REFLECTION -->
+<div class="card"><svg viewBox="0 0 560 320">
+  <rect width="560" height="320" fill="url(#goldSky)"/>
+  <!-- machiya row -->
+  <g>
+    <rect x="0" y="80" width="560" height="90" fill="#3a2516" filter="url(#woodgrain)"/>
+    <path d="M-10 80q290-30 580 0l-6 12H-4z" fill="#2c323a"/>
+    <g fill="#ffcf8a" opacity=".9" filter="url(#bloomS)"><rect x="60" y="110" width="40" height="34"/><rect x="190" y="112" width="40" height="32"/><rect x="330" y="110" width="40" height="34"/><rect x="460" y="112" width="40" height="32"/></g>
+    <g stroke="#2a180c" stroke-width="2.4"><path d="M70 110v34M80 110v34M90 110v34M200 112v32M210 112v32M220 112v32M340 110v34M350 110v34M360 110v34M470 112v32M480 112v32M490 112v32"/></g>
+    <g filter="url(#bloom)"><circle cx="150" cy="104" r="9" fill="#ff8a3a"/><circle cx="410" cy="104" r="9" fill="#ff8a3a"/></g>
+  </g>
+  <!-- stone bank -->
+  <rect x="0" y="170" width="560" height="18" fill="url(#stone)"/>
+  <!-- maples overhanging -->
+  <g filter="url(#foliage)"><circle cx="40" cy="60" r="60" fill="#c3361a"/><circle cx="520" cy="50" r="64" fill="#e3731f"/><circle cx="270" cy="30" r="40" fill="#b8261a"/></g>
+  <!-- water + reflection -->
+  <rect x="0" y="188" width="560" height="132" fill="url(#water)"/>
+  <g transform="translate(0 376) scale(1 -1)" opacity=".55" filter="url(#ripple)">
+    <rect x="0" y="80" width="560" height="90" fill="#3a2516"/>
+    <g fill="#ffcf8a" filter="url(#blur2)"><rect x="60" y="110" width="40" height="34"/><rect x="190" y="112" width="40" height="32"/><rect x="330" y="110" width="40" height="34"/><rect x="460" y="112" width="40" height="32"/></g>
+    <g fill="#ff8a3a" filter="url(#blur2)"><circle cx="150" cy="104" r="12"/><circle cx="410" cy="104" r="12"/></g>
+    <g filter="url(#blur5)"><circle cx="40" cy="60" r="60" fill="#c3361a"/><circle cx="520" cy="50" r="64" fill="#e3731f"/></g>
+  </g>
+  <!-- floating leaves -->
+  <g fill="#e2532a"><ellipse cx="120" cy="240" rx="6" ry="3" transform="rotate(20 120 240)"/><ellipse cx="300" cy="270" rx="5" ry="2.6"/><ellipse cx="430" cy="232" rx="6" ry="3" transform="rotate(-30 430 232)"/><ellipse cx="220" cy="300" rx="5" ry="2.5" fill="#f5c518"/></g>
+  <rect x="0" y="188" width="560" height="6" fill="#ffe1a8" opacity=".25"/>
+  <rect width="560" height="320" fill="url(#vig)"/>
+</svg><div class="name">Kyoto canal at dusk</div><div class="note">Wood-grain townhouses, warm lattice windows, lanterns blooming, everything mirrored in rippled water with leaves floating on it.</div></div>
+
+<!-- 6 VOLCANO VISTA -->
+<div class="card"><svg viewBox="0 0 560 320">
+  <rect width="560" height="320" fill="url(#fujiSky)"/>
+  <circle cx="120" cy="230" r="140" fill="url(#sun)" opacity=".8"/>
+  <!-- clouds -->
+  <g filter="url(#haze)" opacity=".7"><ellipse cx="420" cy="90" rx="120" ry="18" fill="#f2b98a"/><ellipse cx="160" cy="60" rx="140" ry="14" fill="#c58ca0"/></g>
+  <!-- mountain -->
+  <path d="M60 260L290 70 520 260z" fill="url(#mtn)"/>
+  <path d="M290 70l-50 42q16 10 26 0 12 14 24 2 12 12 26 0 12 10 22-2z" fill="url(#snow)"/>
+  <path d="M290 70l60 50q-14 8-22-2" fill="#f7e6d6" opacity=".7"/>
+  <g stroke="#e9edf6" stroke-width="2" opacity=".35"><path d="M262 104l-20 40M282 108l-6 50M304 108l10 44M322 106l22 34"/></g>
+  <!-- atmospheric layers -->
+  <rect x="0" y="210" width="560" height="60" fill="#e9a07a" opacity=".35" filter="url(#haze)"/>
+  <!-- foreground hills with maples -->
+  <path d="M0 260q120-40 240-10t320-20v90H0z" fill="#5a1c12"/>
+  <g filter="url(#foliage)"><path d="M0 270q120-40 240-10t320-20v80H0z" fill="#a3311a"/></g>
+  <g filter="url(#foliage)"><path d="M0 295q140-24 280-6t280-10v40H0z" fill="#d6741e"/></g>
+  <!-- lake reflection strip -->
+  <rect x="160" y="262" width="260" height="10" fill="#ffd8a8" opacity=".35" filter="url(#blur2)"/>
+  <rect width="560" height="320" fill="url(#vig)"/>
+</svg><div class="name">The volcano at sunset</div><div class="note">Layered atmosphere (each ridge hazier with distance), sunlit snow with blue shadows, autumn forest texture in the foreground.</div></div>
+
+</div></div></body></html>
