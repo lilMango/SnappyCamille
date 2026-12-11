@@ -1,0 +1,306 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>Koyo Planet sprite ideas</title>
+<style>
+  body{margin:0;background:#120f24;font-family:-apple-system,Segoe UI,Roboto,sans-serif;color:#f6ead8}
+  .sheet{width:1200px;padding:36px 40px 40px;box-sizing:border-box;
+    background:radial-gradient(1200px 600px at 20% -10%,#3b2a63 0%,transparent 60%),
+               radial-gradient(900px 500px at 110% 110%,#7a2e2a 0%,transparent 55%),#141029}
+  h1{margin:0;font-size:34px;letter-spacing:.5px}
+  h1 span{color:#ffb35c}
+  .sub{margin:6px 0 26px;color:#c9b9d8;font-size:15px}
+  .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+  .card{background:linear-gradient(160deg,rgba(255,255,255,.07),rgba(255,255,255,.02));
+    border:1px solid rgba(255,255,255,.09);border-radius:18px;padding:12px 12px 14px;
+    box-shadow:0 10px 30px rgba(0,0,0,.35)}
+  .card svg{width:100%;height:230px;display:block;border-radius:12px}
+  .name{font-weight:700;margin-top:10px;font-size:16px}
+  .note{color:#bfb0cf;font-size:12.5px;margin-top:3px;line-height:1.35}
+</style></head><body>
+<div class="sheet">
+<h1>Kōyō Planet · <span>sprite ideas</span></h1>
+<div class="sub">Original concepts. The polish we're aiming for: warm golden-hour key light, cool rim light, soft contact shadows, glow. Cel-shaded, ink outlines.</div>
+<svg width="0" height="0" style="position:absolute">
+  <defs>
+    <filter id="glow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="6" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+    <filter id="bigglow" x="-80%" y="-80%" width="260%" height="260%"><feGaussianBlur stdDeviation="14"/></filter>
+    <filter id="soft"><feGaussianBlur stdDeviation="5"/></filter>
+    <linearGradient id="bgDusk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a2257"/><stop offset=".6" stop-color="#7b3f6e"/><stop offset="1" stop-color="#f08a5d"/></linearGradient>
+    <linearGradient id="bgGold" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffd9a0"/><stop offset=".7" stop-color="#f6a25e"/><stop offset="1" stop-color="#c8643f"/></linearGradient>
+    <linearGradient id="bgNight" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0d1030"/><stop offset="1" stop-color="#2b1846"/></linearGradient>
+    <linearGradient id="skin" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f6d2b0"/><stop offset="1" stop-color="#d9a27c"/></linearGradient>
+    <linearGradient id="skinB" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#eec29a"/><stop offset="1" stop-color="#c58d63"/></linearGradient>
+    <linearGradient id="hair" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3a2a22"/><stop offset="1" stop-color="#140d0a"/></linearGradient>
+    <linearGradient id="mustard" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f4c15a"/><stop offset="1" stop-color="#c98a2a"/></linearGradient>
+    <linearGradient id="maroon" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#b2434b"/><stop offset="1" stop-color="#6e1f2c"/></linearGradient>
+    <linearGradient id="cargo" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#7b8392"/><stop offset="1" stop-color="#525a69"/></linearGradient>
+    <linearGradient id="khaki" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#cdb98f"/><stop offset="1" stop-color="#9f8a62"/></linearGradient>
+    <linearGradient id="maple" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffb347"/><stop offset=".5" stop-color="#f05a28"/><stop offset="1" stop-color="#a3162a"/></linearGradient>
+    <linearGradient id="ginkgo" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff0a0"/><stop offset=".6" stop-color="#f5c518"/><stop offset="1" stop-color="#c98a0b"/></linearGradient>
+    <linearGradient id="vermilion" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#ff6a3d"/><stop offset=".6" stop-color="#e2381f"/><stop offset="1" stop-color="#9e1f14"/></linearGradient>
+    <linearGradient id="vend" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#f3f6fa"/><stop offset="1" stop-color="#b9c3d1"/></linearGradient>
+    <radialGradient id="lantern" cx=".4" cy=".4" r=".7"><stop offset="0" stop-color="#ffe7a8"/><stop offset=".35" stop-color="#ff7a3c"/><stop offset="1" stop-color="#b5221b"/></radialGradient>
+    <linearGradient id="wood" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#6b4429"/><stop offset="1" stop-color="#3b2416"/></linearGradient>
+    <linearGradient id="roof" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4a5560"/><stop offset="1" stop-color="#262d35"/></linearGradient>
+    <linearGradient id="potato" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#b24a6a"/><stop offset="1" stop-color="#6d2240"/></linearGradient>
+    <linearGradient id="bamboo" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#b9d66a"/><stop offset=".5" stop-color="#6f9a35"/><stop offset="1" stop-color="#3e5f1d"/></linearGradient>
+  </defs>
+</svg>
+
+<div class="grid">
+
+<!-- 1 HER -->
+<div class="card"><svg viewBox="0 0 260 230">
+  <rect width="260" height="230" fill="url(#bgGold)"/>
+  <ellipse cx="130" cy="214" rx="46" ry="8" fill="#5a2a18" opacity=".35" filter="url(#soft)"/>
+  <g stroke="#2b1a14" stroke-width="3" stroke-linejoin="round">
+    <!-- legs -->
+    <rect x="112" y="146" width="16" height="58" rx="7" fill="url(#cargo)"/>
+    <rect x="132" y="146" width="16" height="58" rx="7" fill="url(#cargo)"/>
+    <rect x="104" y="158" width="9" height="18" rx="3" fill="#5f6776"/><rect x="147" y="158" width="9" height="18" rx="3" fill="#5f6776"/>
+    <path d="M106 204h24v9h-26z" fill="#f5f1e8"/><path d="M130 204h24l2 9h-26z" fill="#f5f1e8"/>
+    <!-- cardigan body -->
+    <path d="M100 100q30-14 60 0l6 52q-36 10-72 0z" fill="url(#mustard)"/>
+    <path d="M122 100h16l-2 50h-12z" fill="#f3ead8"/>
+    <path d="M100 104l-12 44 12 3 9-36z" fill="url(#mustard)"/><path d="M160 104l12 44-12 3-9-36z" fill="url(#mustard)"/>
+    <circle cx="94" cy="151" r="7" fill="url(#skin)"/><circle cx="166" cy="151" r="7" fill="url(#skin)"/>
+    <!-- scarf -->
+    <path d="M110 96q20 10 40 0l4 10q-24 12-48 0z" fill="url(#maroon)"/><path d="M140 104l8 22-9 2-6-20z" fill="url(#maroon)"/>
+    <!-- head -->
+    <circle cx="130" cy="62" r="36" fill="url(#hair)"/>
+    <circle cx="130" cy="28" r="15" fill="url(#hair)"/>
+    <ellipse cx="130" cy="70" rx="30" ry="28" fill="url(#skin)"/>
+    <path d="M100 64q2-30 30-32q28 2 30 32q-12-10-30-10q-18 0-30 10z" fill="url(#hair)"/>
+    <path d="M98 60q-4 30 4 44l8-2q-6-18-4-40z" fill="url(#hair)"/><path d="M162 60q4 30-4 44l-8-2q6-18 4-40z" fill="url(#hair)"/>
+  </g>
+  <!-- face -->
+  <ellipse cx="119" cy="74" rx="5" ry="6.5" fill="#2b1d16"/><ellipse cx="141" cy="74" rx="5" ry="6.5" fill="#2b1d16"/>
+  <circle cx="117.5" cy="71.5" r="1.9" fill="#fff"/><circle cx="139.5" cy="71.5" r="1.9" fill="#fff"/>
+  <ellipse cx="111" cy="84" rx="5" ry="2.6" fill="#ff8fa3" opacity=".6"/><ellipse cx="149" cy="84" rx="5" ry="2.6" fill="#ff8fa3" opacity=".6"/>
+  <path d="M125 88q5 4 10 0" stroke="#7a3a2e" stroke-width="2" fill="none" stroke-linecap="round"/>
+  <!-- rim light -->
+  <path d="M164 60q6 20-2 44" stroke="#ffe2a6" stroke-width="3" fill="none" opacity=".8"/>
+  <path d="M162 104l10 44" stroke="#fff1c4" stroke-width="2.5" fill="none" opacity=".7"/>
+  <!-- leaves -->
+  <path d="M40 60l6-10 4 8 9-2-6 8 8 5-10 1-1 10-6-8-8 4 3-9z" fill="url(#maple)" transform="rotate(-20 46 64)"/>
+  <path d="M208 120l5-8 3 7 7-2-5 6 6 4-8 1-1 8-5-6-6 3 2-7z" fill="url(#maple)"/>
+</svg><div class="name">Her · autumn look</div><div class="note">Mustard cardigan over the cream top, maroon scarf, same cargos and bun. Golden-hour key light, warm rim on the right.</div></div>
+
+<!-- 2 HIM -->
+<div class="card"><svg viewBox="0 0 260 230">
+  <rect width="260" height="230" fill="url(#bgDusk)"/>
+  <circle cx="210" cy="50" r="40" fill="#ff9e6b" opacity=".35" filter="url(#bigglow)"/>
+  <ellipse cx="130" cy="214" rx="46" ry="8" fill="#140a20" opacity=".45" filter="url(#soft)"/>
+  <g stroke="#1e1418" stroke-width="3" stroke-linejoin="round">
+    <rect x="111" y="150" width="17" height="54" rx="7" fill="url(#khaki)"/><rect x="132" y="150" width="17" height="54" rx="7" fill="url(#khaki)"/>
+    <path d="M105 204h24v9h-26z" fill="#f4f1ea"/><path d="M131 204h24l2 9h-26z" fill="#f4f1ea"/>
+    <path d="M98 100q32-12 64 0l4 54q-36 8-72 0z" fill="url(#maroon)"/>
+    <path d="M114 132h32v14h-32z" fill="#7d2632"/>
+    <path d="M98 104l-12 46 12 3 9-38z" fill="url(#maroon)"/><path d="M162 104l12 46-12 3-9-38z" fill="url(#maroon)"/>
+    <circle cx="92" cy="153" r="7" fill="url(#skinB)"/><circle cx="168" cy="153" r="7" fill="url(#skinB)"/>
+    <path d="M106 98q24-22 48 0q-24 10-48 0z" fill="#8c2d39"/>
+    <circle cx="130" cy="62" r="35" fill="url(#hair)"/>
+    <ellipse cx="130" cy="70" rx="30" ry="28" fill="url(#skinB)"/>
+    <path d="M99 66q0-36 31-36t31 36q-14-6-31-6t-31 6z" fill="url(#hair)"/>
+  </g>
+  <path d="M126 104v18M134 104v18" stroke="#f1d8c0" stroke-width="2"/>
+  <ellipse cx="119" cy="74" rx="4.6" ry="6" fill="#2b1d16"/><ellipse cx="141" cy="74" rx="4.6" ry="6" fill="#2b1d16"/>
+  <circle cx="117.6" cy="71.6" r="1.7" fill="#fff"/><circle cx="139.6" cy="71.6" r="1.7" fill="#fff"/>
+  <ellipse cx="111" cy="84" rx="5" ry="2.5" fill="#ff8fa3" opacity=".45"/><ellipse cx="149" cy="84" rx="5" ry="2.5" fill="#ff8fa3" opacity=".45"/>
+  <path d="M125 88q5 4 10 0" stroke="#7a3a2e" stroke-width="2" fill="none" stroke-linecap="round"/>
+  <path d="M96 64q-6 22 2 40" stroke="#8fd0ff" stroke-width="3" fill="none" opacity=".75"/>
+  <path d="M97 104l-10 46" stroke="#9fd8ff" stroke-width="2.5" fill="none" opacity=".6"/>
+</svg><div class="name">Him · city dusk</div><div class="note">Maroon hoodie, khakis, white sneakers. Cool neon rim on the left, warm sunset fill: a "two lights" look.</div></div>
+
+<!-- 3 MAPLE + GINKGO -->
+<div class="card"><svg viewBox="0 0 260 230">
+  <rect width="260" height="230" fill="#2a1d2c"/>
+  <circle cx="90" cy="110" r="60" fill="#ff6a2a" opacity=".25" filter="url(#bigglow)"/>
+  <circle cx="190" cy="120" r="50" fill="#f5c518" opacity=".22" filter="url(#bigglow)"/>
+  <g stroke="#4a1410" stroke-width="2.5" stroke-linejoin="round">
+    <path d="M90 50l12 26 18-14-4 26 26-2-20 18 18 14-28 2 4 26-24-18-24 18 4-26-28-2 18-14-20-18 26 2-4-26 18 14z" fill="url(#maple)"/>
+    <path d="M90 150v30" stroke="#6a2a12" stroke-width="4"/>
+  </g>
+  <path d="M90 72v70M90 108l-26-16M90 108l26-16M90 122l-20 6M90 122l20 6" stroke="#ffd29a" stroke-width="1.6" opacity=".7" fill="none"/>
+  <g stroke="#7a5208" stroke-width="2.5" stroke-linejoin="round">
+    <path d="M190 160 L158 96 Q190 70 222 96 Z" fill="url(#ginkgo)"/>
+    <path d="M190 96v-0" />
+    <path d="M190 160v24" stroke="#8a6412" stroke-width="4"/>
+  </g>
+  <path d="M190 158L170 100M190 158L182 92M190 158L198 92M190 158L210 100" stroke="#fff6c8" stroke-width="1.3" opacity=".7"/>
+  <path d="M190 84l-4 10h8z" fill="#2a1d2c"/>
+</svg><div class="name">Momiji & ginkgo leaves</div><div class="note">The falling-leaf particles. Gradient fill, light veins, a soft glow when backlit by the sun.</div></div>
+
+<!-- 4 TORII -->
+<div class="card"><svg viewBox="0 0 260 230">
+  <rect width="260" height="230" fill="url(#bgGold)"/>
+  <g opacity=".45"><rect x="62" y="70" width="10" height="120" fill="#c2402a"/><rect x="188" y="70" width="10" height="120" fill="#c2402a"/><rect x="50" y="62" width="160" height="10" fill="#7a1d12"/></g>
+  <ellipse cx="130" cy="210" rx="90" ry="10" fill="#6a2c14" opacity=".35" filter="url(#soft)"/>
+  <g stroke="#2a0e08" stroke-width="3" stroke-linejoin="round">
+    <path d="M28 46q102-22 204 0l-6 14q-96-16-192 0z" fill="#26170f"/>
+    <rect x="40" y="58" width="180" height="12" fill="url(#vermilion)"/>
+    <rect x="50" y="88" width="160" height="10" fill="url(#vermilion)"/>
+    <rect x="124" y="70" width="12" height="18" fill="#26170f"/>
+    <rect x="70" y="70" width="16" height="136" fill="url(#vermilion)"/>
+    <rect x="174" y="70" width="16" height="136" fill="url(#vermilion)"/>
+    <rect x="66" y="196" width="24" height="12" fill="#26170f"/><rect x="170" y="196" width="24" height="12" fill="#26170f"/>
+  </g>
+  <path d="M72 72v120M176 72v120" stroke="#ffc18a" stroke-width="3" opacity=".7"/>
+  <path d="M30 210q50-10 100-4t100-4" stroke="#b8442a" stroke-width="5" opacity=".5" fill="none"/>
+  <circle cx="40" cy="170" r="4" fill="url(#maple)"/><circle cx="216" cy="150" r="3" fill="url(#maple)"/>
+</svg><div class="name">Torii gate (hillside path)</div><div class="note">Vermilion with sunlit edges. Repeats in a long tunnel up the Kyoto hill, each gate slightly darker into the shade.</div></div>
+
+<!-- 5 VENDING MACHINE -->
+<div class="card"><svg viewBox="0 0 260 230">
+  <rect width="260" height="230" fill="url(#bgNight)"/>
+  <rect x="80" y="40" width="100" height="170" rx="8" fill="#bfe6ff" opacity=".35" filter="url(#bigglow)"/>
+  <ellipse cx="130" cy="214" rx="60" ry="9" fill="#7fd0ff" opacity=".35" filter="url(#soft)"/>
+  <g stroke="#0e1424" stroke-width="3" stroke-linejoin="round">
+    <rect x="84" y="36" width="92" height="174" rx="8" fill="url(#vend)"/>
+    <rect x="94" y="48" width="72" height="88" rx="4" fill="#dff4ff"/>
+    <rect x="96" y="150" width="68" height="16" rx="3" fill="#2a3346"/>
+    <rect x="104" y="180" width="52" height="20" rx="3" fill="#1a2132"/>
+  </g>
+  <g>
+    <g transform="translate(100 54)"><rect width="12" height="22" rx="3" fill="#e2381f"/><rect width="12" height="22" rx="3" x="16" fill="#2a9d8f"/><rect width="12" height="22" rx="3" x="32" fill="#f5c518"/><rect width="12" height="22" rx="3" x="48" fill="#5b6dd8"/></g>
+    <g transform="translate(100 82)"><rect width="12" height="22" rx="3" fill="#7bc47f"/><rect width="12" height="22" rx="3" x="16" fill="#e98a4f"/><rect width="12" height="22" rx="3" x="32" fill="#b24a6a"/><rect width="12" height="22" rx="3" x="48" fill="#f3efe4"/></g>
+    <g transform="translate(100 110)"><rect width="12" height="20" rx="3" fill="#3f8fd2"/><rect width="12" height="20" rx="3" x="16" fill="#e2381f"/><rect width="12" height="20" rx="3" x="32" fill="#8a5a2b"/><rect width="12" height="20" rx="3" x="48" fill="#f5c518"/></g>
+    <g fill="#ff4d4d"><circle cx="106" cy="80" r="2"/><circle cx="122" cy="80" r="2"/><circle cx="138" cy="80" r="2"/><circle cx="154" cy="80" r="2"/></g>
+    <rect x="100" y="155" width="20" height="6" rx="2" fill="#62ff9a" filter="url(#glow)"/>
+  </g>
+  <path d="M86 40v168" stroke="#ffffff" stroke-width="2" opacity=".7"/>
+  <path d="M30 210h200" stroke="#7fd0ff" stroke-width="2" opacity=".4"/>
+</svg><div class="name">Vending machine</div><div class="note">A light source on dark Tokyo backstreets: glowing panel, colourful cans with no brands, a cyan pool of light on the pavement.</div></div>
+
+<!-- 6 LANTERN -->
+<div class="card"><svg viewBox="0 0 260 230">
+  <rect width="260" height="230" fill="url(#bgNight)"/>
+  <circle cx="130" cy="112" r="70" fill="#ff7a3c" opacity=".45" filter="url(#bigglow)"/>
+  <g stroke="#2a0c08" stroke-width="3" stroke-linejoin="round">
+    <path d="M130 14v24" stroke="#3a2a20" stroke-width="3"/>
+    <rect x="104" y="36" width="52" height="12" rx="3" fill="#1f1510"/>
+    <ellipse cx="130" cy="112" rx="54" ry="64" fill="url(#lantern)"/>
+    <rect x="104" y="174" width="52" height="12" rx="3" fill="#1f1510"/>
+  </g>
+  <g stroke="#7a1c12" stroke-width="1.6" fill="none" opacity=".55">
+    <path d="M80 82q50 8 100 0M77 102q53 8 106 0M77 122q53 8 106 0M80 142q50 8 100 0"/>
+  </g>
+  <path d="M130 92l6 12 12-6-2 12 12 0-10 8 8 8-12 0 2 12-10-8-6 12-6-12-10 8 2-12-12 0 8-8-10-8 12 0-2-12 12 6z" fill="#fff3d6" opacity=".9"/>
+  <path d="M120 186v26M130 186v30M140 186v26" stroke="#2a1a12" stroke-width="2"/>
+</svg><div class="name">Chōchin lantern</div><div class="note">Paper lantern with a maple crest instead of text. Hangs in rows along Kyoto lanes; warm bloom at night.</div></div>
+
+<!-- 7 PAGODA -->
+<div class="card"><svg viewBox="0 0 260 230">
+  <rect width="260" height="230" fill="url(#bgGold)"/>
+  <circle cx="200" cy="60" r="26" fill="#fff1c9" filter="url(#glow)"/>
+  <g fill="#e2653a" opacity=".55"><circle cx="40" cy="190" r="26"/><circle cx="222" cy="196" r="22"/><circle cx="60" cy="176" r="18"/></g>
+  <g stroke="#1c1712" stroke-width="2.5" stroke-linejoin="round">
+    <path d="M128 10l4 0 0 22h-4z" fill="#3a2a1a"/>
+    <path d="M100 40q30-12 60 0l10 8h-80z" fill="url(#roof)"/>
+    <rect x="110" y="48" width="40" height="18" fill="url(#wood)"/>
+    <path d="M92 70q38-14 76 0l12 9h-100z" fill="url(#roof)"/>
+    <rect x="104" y="79" width="52" height="20" fill="url(#wood)"/>
+    <path d="M84 104q46-16 92 0l14 10h-120z" fill="url(#roof)"/>
+    <rect x="98" y="114" width="64" height="22" fill="url(#wood)"/>
+    <path d="M76 142q54-18 108 0l16 11h-140z" fill="url(#roof)"/>
+    <rect x="92" y="153" width="76" height="40" fill="url(#wood)"/>
+    <rect x="118" y="165" width="24" height="28" fill="#1c120a"/>
+    <rect x="70" y="193" width="120" height="12" fill="#8d8478"/>
+  </g>
+  <path d="M100 41l60 0M92 71h76M84 105h92M76 143h108" stroke="#ffd7a0" stroke-width="2" opacity=".6"/>
+  <path d="M156 48v18M162 79v20M168 114v22M174 153v40" stroke="#e7a36a" stroke-width="2" opacity=".55"/>
+</svg><div class="name">Five-storey pagoda</div><div class="note">The Kyoto landmark, seen at golden hour with maples at its base. Warm light on the eaves, deep shadow under them.</div></div>
+
+<!-- 8 NEON SIGNS -->
+<div class="card"><svg viewBox="0 0 260 230">
+  <rect width="260" height="230" fill="url(#bgNight)"/>
+  <rect x="20" y="30" width="70" height="190" fill="#1b1838"/><rect x="100" y="10" width="64" height="210" fill="#16142e"/><rect x="174" y="40" width="70" height="180" fill="#1d1a3c"/>
+  <g filter="url(#glow)">
+    <rect x="30" y="48" width="14" height="90" rx="4" fill="none" stroke="#ff4fa3" stroke-width="4"/>
+    <circle cx="66" cy="70" r="12" fill="none" stroke="#39e6ff" stroke-width="4"/>
+    <path d="M56 100h22M56 112h22" stroke="#39e6ff" stroke-width="4"/>
+    <rect x="112" y="30" width="40" height="40" rx="8" fill="none" stroke="#ffd23f" stroke-width="4"/>
+    <path d="M120 50h24M132 38v24" stroke="#ffd23f" stroke-width="4"/>
+    <path d="M112 90q20-14 40 0t-40 26" stroke="#7cff6b" stroke-width="4" fill="none"/>
+    <rect x="186" y="60" width="46" height="18" rx="9" fill="none" stroke="#ff7a3c" stroke-width="4"/>
+    <path d="M190 98h38M190 112h26M190 126h34" stroke="#b28cff" stroke-width="4"/>
+  </g>
+  <g fill="#ffe8a8" opacity=".75">
+    <rect x="114" y="140" width="8" height="10"/><rect x="128" y="140" width="8" height="10"/><rect x="142" y="160" width="8" height="10"/>
+    <rect x="186" y="150" width="8" height="10"/><rect x="200" y="170" width="8" height="10"/><rect x="34" y="160" width="8" height="10"/><rect x="62" y="180" width="8" height="10"/>
+  </g>
+  <rect x="0" y="212" width="260" height="18" fill="#0a0a18"/>
+  <path d="M0 214h260" stroke="#ff4fa3" stroke-width="2" opacity=".35"/>
+</svg><div class="name">Tokyo neon kit</div><div class="note">Abstract glowing shapes (no words, no brands) that read as "city signs" from far away. Mix and match per building.</div></div>
+
+<!-- 9 YAKI-IMO CART -->
+<div class="card"><svg viewBox="0 0 260 230">
+  <rect width="260" height="230" fill="url(#bgDusk)"/>
+  <circle cx="130" cy="120" r="56" fill="#ffb35c" opacity=".35" filter="url(#bigglow)"/>
+  <ellipse cx="130" cy="212" rx="80" ry="8" fill="#1a0e1e" opacity=".45" filter="url(#soft)"/>
+  <g stroke="#1c120c" stroke-width="3" stroke-linejoin="round">
+    <path d="M60 80h140l-10-20H70z" fill="#c2402a"/>
+    <rect x="66" y="80" width="6" height="56" fill="#3b2416"/><rect x="188" y="80" width="6" height="56" fill="#3b2416"/>
+    <rect x="62" y="136" width="136" height="52" rx="6" fill="url(#wood)"/>
+    <ellipse cx="130" cy="136" rx="46" ry="10" fill="#3a3a3a"/>
+    <circle cx="84" cy="196" r="14" fill="#2a2a2a"/><circle cx="176" cy="196" r="14" fill="#2a2a2a"/>
+  </g>
+  <g stroke="#3a0f22" stroke-width="2">
+    <ellipse cx="112" cy="130" rx="14" ry="7" fill="url(#potato)" transform="rotate(-12 112 130)"/>
+    <ellipse cx="134" cy="128" rx="14" ry="7" fill="url(#potato)" transform="rotate(8 134 128)"/>
+    <ellipse cx="154" cy="132" rx="12" ry="6" fill="url(#potato)"/>
+  </g>
+  <path d="M110 112q-6-14 4-26M130 108q-8-16 2-30M150 112q-6-12 4-24" stroke="#fff" stroke-width="3" fill="none" opacity=".45"/>
+  <circle cx="84" cy="196" r="5" fill="#8a8a8a"/><circle cx="176" cy="196" r="5" fill="#8a8a8a"/>
+</svg><div class="name">Sweet-potato cart</div><div class="note">Autumn street-food cart with steam: a small "stop and look" spot in the countryside village.</div></div>
+
+<!-- 10 BAMBOO -->
+<div class="card"><svg viewBox="0 0 260 230">
+  <rect width="260" height="230" fill="#18321c"/>
+  <rect width="260" height="230" fill="url(#bgGold)" opacity=".25"/>
+  <g stroke="#1c2a0c" stroke-width="2.5">
+    <rect x="30" y="0" width="16" height="230" fill="url(#bamboo)"/><rect x="74" y="0" width="20" height="230" fill="url(#bamboo)"/>
+    <rect x="124" y="0" width="14" height="230" fill="url(#bamboo)"/><rect x="170" y="0" width="22" height="230" fill="url(#bamboo)"/><rect x="222" y="0" width="16" height="230" fill="url(#bamboo)"/>
+  </g>
+  <g stroke="#2e4a14" stroke-width="3">
+    <path d="M30 60h16M30 130h16M74 40h20M74 120h20M74 196h20M124 80h14M124 160h14M170 50h22M170 140h22M222 100h16M222 180h16"/>
+  </g>
+  <g fill="#fff6c8" opacity=".35"><path d="M100 0l26 0-60 230-26 0z"/><path d="M190 0l14 0-40 230-14 0z"/></g>
+  <path d="M40 0v230M84 0v230M131 0v230M181 0v230M230 0v230" stroke="#e6f6a8" stroke-width="2" opacity=".5"/>
+</svg><div class="name">Bamboo grove</div><div class="note">Tall stalks with god-rays slanting through. A cool, quiet corridor between Kyoto's red and gold.</div></div>
+
+<!-- 11 MACHIYA -->
+<div class="card"><svg viewBox="0 0 260 230">
+  <rect width="260" height="230" fill="url(#bgGold)"/>
+  <ellipse cx="130" cy="214" rx="110" ry="8" fill="#5a2a18" opacity=".35" filter="url(#soft)"/>
+  <g stroke="#1c120c" stroke-width="2.5" stroke-linejoin="round">
+    <path d="M14 70q116-24 232 0l-8 16H22z" fill="url(#roof)"/>
+    <rect x="24" y="86" width="212" height="40" fill="#e9dcc4"/>
+    <path d="M10 126q120-18 240 0l-8 14H18z" fill="url(#roof)"/>
+    <rect x="20" y="140" width="220" height="70" fill="url(#wood)"/>
+    <rect x="104" y="152" width="52" height="58" fill="#1c120a"/>
+  </g>
+  <g stroke="#2a1a10" stroke-width="2">
+    <path d="M36 92v30M48 92v30M60 92v30M72 92v30M188 92v30M200 92v30M212 92v30M224 92v30"/>
+    <path d="M30 148v56M40 148v56M50 148v56M60 148v56M70 148v56M80 148v56M90 148v56M168 148v56M178 148v56M188 148v56M198 148v56M208 148v56M218 148v56M228 148v56"/>
+  </g>
+  <rect x="104" y="152" width="52" height="22" fill="#2c4a7a"/>
+  <path d="M117 152v22M130 152v22M143 152v22" stroke="#1a2c4a" stroke-width="2"/>
+  <path d="M14 70q116-24 232 0" stroke="#ffd7a0" stroke-width="2" fill="none" opacity=".7"/>
+  <circle cx="230" cy="110" r="10" fill="url(#lantern)" stroke="#2a0c08" stroke-width="2"/>
+</svg><div class="name">Kyoto machiya street</div><div class="note">Wooden townhouses with lattice fronts and an indigo noren curtain (no lettering). Repeats to line the lanes.</div></div>
+
+<!-- 12 VOLCANO -->
+<div class="card"><svg viewBox="0 0 260 230">
+  <rect width="260" height="230" fill="url(#bgDusk)"/>
+  <circle cx="60" cy="60" r="22" fill="#fff1c9" filter="url(#glow)"/>
+  <path d="M0 230L130 64 260 230z" fill="#4b3f6b"/>
+  <path d="M130 64L98 106q14 8 22-2 10 10 20 0 10 10 22 0z" fill="#f6f3ff"/>
+  <path d="M130 64l32 40q-8 6-18 2" fill="#c9c3e6"/>
+  <path d="M0 230L130 64 132 230z" fill="#5d4f80" opacity=".6"/>
+  <g fill="#e2653a"><path d="M0 200q40-20 80 0t80-2 100 6v26H0z" opacity=".85"/></g>
+  <g fill="#f5c518" opacity=".9"><path d="M0 214q60-12 130 0t130-4v20H0z"/></g>
+  <path d="M30 200q8-14 16 0M70 196q8-14 16 0M200 204q8-14 16 0" stroke="#7a1d12" stroke-width="3" fill="none"/>
+</svg><div class="name">The volcano between</div><div class="note">A snow-capped peak on the band between the two cities, framed by maple and rice-field colour. Visible from both sides.</div></div>
+
+</div></div>
+</body></html>
